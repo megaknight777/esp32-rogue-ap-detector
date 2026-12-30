@@ -88,6 +88,6 @@ ax[0].bar([str(x) for x in S.dwell_ms], S.TPR,
           yerr=[S.TPR - S.TPR_CI_lo, S.TPR_CI_hi - S.TPR], capsize=4)
 ax[0].set_xlabel("Dwell time (ms)"); ax[0].set_ylabel("True-positive rate"); ax[0].set_ylim(0, 1.05)
 data = [df[(df.kind == "rogue") & (df.dwell == d)].latency_s.dropna() for d in dw]
-ax[1].boxplot(data, labels=[str(d) for d in dw])
+ax[1].boxplot(data, tick_labels=[str(d) for d in dw])
 ax[1].set_xlabel("Dwell time (ms)"); ax[1].set_ylabel("Detection latency (s)")
 plt.tight_layout(); plt.savefig("results.pdf")
